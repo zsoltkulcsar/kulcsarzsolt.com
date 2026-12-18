@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiGithub, FiMaximize2, FiX } from "react-icons/fi";
 import { featuredProjects } from "../data/featuredProjects";
 import { profile } from "../data/portfolio";
@@ -22,9 +23,14 @@ export default function ProjectShowcase() {
     >
       <div className="work-heading">
         <h2 id="work-heading">Selected work</h2>
-        <a className="work-ai-link" href="#ai-projects">
-          AI engineering projects <FiArrowUpRight aria-hidden="true" />
-        </a>
+        <div className="work-project-links">
+          <Link className="work-ai-link" to="/projects/fleetops">
+            FleetOps case study <FiArrowUpRight aria-hidden="true" />
+          </Link>
+          <a className="work-ai-link" href="#ai-projects">
+            Independent AI projects <FiArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       <div className="project-showcase">
@@ -37,7 +43,11 @@ export default function ProjectShowcase() {
             <header className="project-case-heading">
               <div>
                 <p className="project-category">{project.category}</p>
-                <h3>{project.name}</h3>
+                <h3>
+                  {project.id === "fleetops" ? (
+                    <Link to="/projects/fleetops">{project.name}</Link>
+                  ) : project.name}
+                </h3>
               </div>
               {project.inProgress && (
                 <p className="project-status">AI optimisation in progress</p>
@@ -83,6 +93,11 @@ export default function ProjectShowcase() {
                 <h4>{project.focusLabel}</h4>
                 <p>{project.focus}</p>
                 <div className="project-actions">
+                  {project.id === "fleetops" && (
+                    <Link className="fleetops-case-link" to="/projects/fleetops">
+                      Read FleetOps case study <FiArrowUpRight aria-hidden="true" />
+                    </Link>
+                  )}
                   <a
                     href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${project.name}`)}`}
                   >

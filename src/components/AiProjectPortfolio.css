@@ -1,3 +1,9 @@
+.work-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
 .work-ai-link {
   display: inline-flex;
   align-items: center;
@@ -8,182 +14,75 @@
   text-underline-offset: 4px;
 }
 
+.work-ai-link:hover,
+.project-case-heading h3 a:hover,
+.ai-index-list a:hover {
+  color: var(--coral-text);
+}
+
+.project-actions .fleetops-case-link {
+  flex-basis: 100%;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .ai-portfolio {
   margin-top: clamp(56px, 8vw, 104px);
   scroll-margin-top: 72px;
+  padding: clamp(20px, 4vw, 44px);
   border: 1px solid var(--fleet-line);
   border-radius: 16px;
-  background: var(--page);
-}
-
-.ai-portfolio-main {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-}
-
-.ai-intro {
-  padding: clamp(24px, 4vw, 48px);
-  border-radius: 15px 0 0;
   background: var(--fleet);
 }
 
-.ai-intro h3 {
-  font-family: var(--display);
-  font-size: clamp(34px, 4vw, 50px);
-  font-weight: 400;
-  line-height: 1.03;
-  letter-spacing: -0.035em;
+.ai-index-heading h3 {
+  font: 400 clamp(29px, 4vw, 46px)/1.1 var(--display);
 }
 
-.ai-intro p {
-  max-width: 33ch;
-  margin-top: 18px;
-  color: var(--fleet-ink);
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.ai-case-studies {
-  padding-inline: clamp(20px, 4vw, 44px);
-}
-
-.ai-study + .ai-study,
-.ai-project-index li + li {
-  border-top: 1px solid var(--line);
-}
-
-.ai-portfolio summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  list-style: none;
-  cursor: pointer;
-}
-
-.ai-portfolio summary::-webkit-details-marker {
-  display: none;
-}
-
-.ai-study > summary {
-  padding-block: 20px;
-}
-
-.ai-study-copy > span {
-  display: block;
-}
-
-.ai-study-title {
-  font-family: var(--display);
-  font-size: clamp(23px, 2.45vw, 32px);
-  line-height: 1.16;
-  overflow-wrap: anywhere;
-}
-
-.ai-project-area {
-  margin-bottom: 5px;
-  color: var(--coral-text);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.ai-project-summary,
-.ai-project-index li p,
-.ai-case-content p {
+.ai-index-heading p {
+  margin-top: 8px;
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.65;
 }
 
-.ai-project-summary,
-.ai-project-index li p {
-  margin-top: 5px;
-}
-
-.ai-chevron {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  transition: transform 200ms var(--ease);
-}
-
-.ai-portfolio details[open] > summary .ai-chevron {
-  transform: rotate(180deg);
-}
-
-.ai-portfolio summary:hover .ai-chevron,
-.ai-repository:hover,
-.work-ai-link:hover {
-  color: var(--coral-text);
-}
-
-.ai-case-content {
-  padding: 0 0 16px;
-}
-
-.ai-case-content h4,
-.ai-project-index h4 {
-  margin: 0 0 5px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.ai-case-content p {
-  margin-bottom: 16px;
-}
-
-.ai-project-index {
+.ai-index-list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--fleet-line);
 }
 
-.ai-project-index > summary {
-  padding: 16px clamp(20px, 4vw, 44px);
+.ai-index-list li {
+  border-bottom: 1px solid var(--fleet-line);
+}
+
+.ai-index-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
   min-height: 56px;
-  font-size: 14px;
-  font-weight: 600;
+  padding-block: 10px;
 }
 
-.ai-project-index ul {
-  list-style: none;
-  margin: 0;
-  padding: 0 clamp(20px, 4vw, 44px);
-}
-
-.ai-project-index li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  padding: 14px 0;
-}
-
-.ai-repository {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
+.ai-index-area {
+  color: var(--muted);
   font-size: 13px;
+}
+
+.ai-index-name {
+  font-size: 16px;
   font-weight: 600;
 }
 
-@media (max-width: 700px) {
-  .ai-portfolio-main {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 600px) {
+  .ai-index-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
   }
 
-  .ai-intro {
-    border-radius: 15px 15px 0 0;
-  }
-
-  .ai-intro p {
-    max-width: 42ch;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ai-chevron {
-    transition: none;
+  .ai-index-list svg {
+    grid-area: 1 / 2 / span 2;
   }
 }

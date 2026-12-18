@@ -1,6 +1,7 @@
 export const aiProjects = [
   {
     id: "fleetops-knowledge-assistant",
+    fleetOps: true,
     name: "Project knowledge assistant",
     area: "Retrieval & citations",
     summary: "Ask FleetOps a question and trace the answer back to the spec or decision that supports it.",
@@ -31,6 +32,7 @@ export const aiProjects = [
   },
   {
     id: "fleetops-dispatcher-copilot",
+    fleetOps: true,
     name: "Dispatcher copilot",
     area: "Human-approved agents",
     summary: "Propose route coverage when a driver calls in sick, with a dispatcher approving the change.",
@@ -41,6 +43,7 @@ export const aiProjects = [
   },
   {
     id: "fleetops-mcp-server",
+    fleetOps: true,
     name: "FleetOps MCP server",
     area: "Tool integration",
     summary: "Make fleet queries available in the MCP clients office staff already use.",
@@ -61,6 +64,7 @@ export const aiProjects = [
   },
   {
     id: "driver-voice-reports",
+    fleetOps: true,
     name: "Driver voice reports",
     area: "Speech & offline sync",
     summary: "Turn a short voice note into an office report, even when connectivity is intermittent.",
@@ -70,6 +74,7 @@ export const aiProjects = [
   },
   {
     id: "vehicle-handover-photo-check",
+    fleetOps: true,
     name: "Vehicle handover photo check",
     area: "Vision & human review",
     summary: "Flag possible new damage for a person to review against pickup and return photos.",
@@ -80,6 +85,7 @@ export const aiProjects = [
   },
   {
     id: "fleetops-route-optimiser",
+    fleetOps: true,
     name: "Route optimiser with LLM explainer",
     area: "Optimisation & explanations",
     summary: "Solve constrained vehicle routes with OR-Tools and explain the plan in plain language.",
@@ -99,3 +105,6 @@ export const aiProjects = [
     next: "Stress the gateway with k6 and observe how fallback affects latency.",
   },
 ];
+
+export const fleetOpsAiProjects = aiProjects.filter((project) => project.fleetOps);
+export const independentAiProjects = aiProjects.filter((project) => !project.fleetOps);
