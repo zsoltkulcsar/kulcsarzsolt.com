@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { FiArrowUpRight, FiGithub, FiMaximize2, FiX } from "react-icons/fi";
 import { featuredProjects } from "../data/featuredProjects";
 import { profile } from "../data/portfolio";
+import AiProjectPortfolio from "./AiProjectPortfolio";
 
 export default function ProjectShowcase() {
   const [preview, setPreview] = useState(null);
@@ -21,7 +22,9 @@ export default function ProjectShowcase() {
     >
       <div className="work-heading">
         <h2 id="work-heading">Selected work</h2>
-        <p>Research, a second brain, and fleet operations</p>
+        <a className="work-ai-link" href="#ai-projects">
+          AI engineering projects <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
 
       <div className="project-showcase">
@@ -101,6 +104,8 @@ export default function ProjectShowcase() {
           </article>
         ))}
       </div>
+
+      <AiProjectPortfolio />
 
       <div className="github-note">
         <p>More experiments live on GitHub.</p>

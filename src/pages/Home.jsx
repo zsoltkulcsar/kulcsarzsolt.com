@@ -128,6 +128,9 @@ export default function Home() {
               <a href="#projects" onClick={() => setMenuOpen(false)}>
                 Work <FiArrowUpRight aria-hidden="true" />
               </a>
+              <a href="#ai-projects" onClick={() => setMenuOpen(false)}>
+                AI projects <FiArrowUpRight aria-hidden="true" />
+              </a>
               <a href="#about" onClick={() => setMenuOpen(false)}>
                 About <FiArrowUpRight aria-hidden="true" />
               </a>
