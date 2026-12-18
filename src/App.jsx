@@ -1,13 +1,23 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import FleetOpsCaseStudy from "./pages/FleetOpsCaseStudy";
 import FleetOpsAiRoadmap from "./pages/FleetOpsAiRoadmap";
 import AiProjectCaseStudy from "./pages/AiProjectCaseStudy";
+import { getPageMetadata, renderPageMetadata, siteOrigin } from "./data/siteMetadata";
 
 const App = () => {
   const { pathname, hash } = useLocation();
   const activePath = useRef();
+
+  useEffect(() => {
+    const page = getPageMetadata(pathname);
+    const canonical = document.head.querySelector('[rel="canonical"]');
+    if (canonical?.href === new URL(page.path, siteOrigin).href) return;
+
+    document.head.querySelectorAll("[data-page-meta]").forEach((tag) => tag.remove());
+    document.head.insertAdjacentHTML("beforeend", renderPageMetadata(page));
+  }, [pathname]);
 
   useLayoutEffect(() => {
     if (activePath.current === pathname) return;

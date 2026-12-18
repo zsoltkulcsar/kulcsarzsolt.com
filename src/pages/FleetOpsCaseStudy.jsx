@@ -17,7 +17,7 @@ const sections = [
 
 export default function FleetOpsCaseStudy() {
   return (
-    <CaseStudyLayout title="FleetOps case study" backTo="/#project-fleetops" backLabel="Back to work">
+    <CaseStudyLayout backTo="/#project-fleetops" backLabel="Back to work">
       <header className="case-hero case-wrap case-hero-fleet">
         <div>
           <h1>FleetOps</h1>

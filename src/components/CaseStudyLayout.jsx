@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
@@ -6,13 +5,7 @@ import { profile } from "../data/portfolio";
 import PortfolioHeader from "./PortfolioHeader";
 import "./CaseStudyLayout.css";
 
-export default function CaseStudyLayout({ title, backTo, backLabel, children }) {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `${title} | Kulcsár Zsolt`;
-    return () => { document.title = previousTitle; };
-  }, [title]);
-
+export default function CaseStudyLayout({ backTo, backLabel, children }) {
   return (
     <div className="case-page">
       <a className="skip-link" href="#case-main">Skip to case study</a>
@@ -36,7 +29,6 @@ export default function CaseStudyLayout({ title, backTo, backLabel, children }) 
 }
 
 CaseStudyLayout.propTypes = {
-  title: PropTypes.string.isRequired,
   backTo: PropTypes.string.isRequired,
   backLabel: PropTypes.string.isRequired,
   children: PropTypes.node.isRequired,

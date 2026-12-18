@@ -10,7 +10,7 @@ export default function AiProjectCaseStudy() {
   if (!project) return <Navigate to="/#ai-projects" replace />;
 
   return (
-    <CaseStudyLayout title={project.name} backTo="/#ai-projects" backLabel="All independent AI projects">
+    <CaseStudyLayout backTo="/#ai-projects" backLabel="All independent AI projects">
       <header className="case-hero case-wrap case-hero-brief">
         <h1>{project.name}</h1>
         <p className="case-lead">{project.summary}</p>

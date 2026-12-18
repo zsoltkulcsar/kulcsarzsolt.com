@@ -4,7 +4,7 @@ import { fleetOpsAiProjects } from "../data/aiProjects";
 
 export default function FleetOpsAiRoadmap() {
   return (
-    <CaseStudyLayout title="FleetOps AI roadmap" backTo="/projects/fleetops" backLabel="FleetOps case study">
+    <CaseStudyLayout backTo="/projects/fleetops" backLabel="FleetOps case study">
       <header className="case-hero case-wrap case-hero-brief">
         <h1>FleetOps AI roadmap</h1>
         <p className="case-lead">Six designs for the office app, driver PWA, and FleetOps knowledge base. Benchmark results are pending.</p>
