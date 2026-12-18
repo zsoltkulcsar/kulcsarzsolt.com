@@ -5,6 +5,9 @@ import { featuredProjects } from "../data/featuredProjects";
 import { profile } from "../data/portfolio";
 import AiProjectPortfolio from "./AiProjectPortfolio";
 
+const fleetOps = featuredProjects.find(({ id }) => id === "fleetops");
+const projects = [fleetOps, ...featuredProjects.filter(({ id }) => id !== "fleetops")];
+
 export default function ProjectShowcase() {
   const [preview, setPreview] = useState(null);
   const dialog = useRef(null);
@@ -23,86 +26,31 @@ export default function ProjectShowcase() {
     >
       <div className="work-heading">
         <h2 id="work-heading">Selected work</h2>
-        <div className="work-project-links">
-          <Link className="work-ai-link" to="/projects/fleetops">
-            FleetOps case study <FiArrowUpRight aria-hidden="true" />
-          </Link>
-          <a className="work-ai-link" href="#ai-projects">
-            Independent AI projects <FiArrowUpRight aria-hidden="true" />
-          </a>
-        </div>
+        <a className="work-ai-link" href="#ai-projects">
+          Independent AI projects <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
 
       <div className="project-showcase">
-        {featuredProjects.map((project) => (
-          <article
-            className="project project-case"
-            key={project.id}
-            id={`project-${project.id}`}
-          >
-            <header className="project-case-heading">
-              <div>
-                <p className="project-category">{project.category}</p>
-                <h3>
-                  {project.id === "fleetops" ? (
-                    <Link to="/projects/fleetops">{project.name}</Link>
-                  ) : project.name}
-                </h3>
-              </div>
-              {project.inProgress && (
-                <p className="project-status">AI optimisation in progress</p>
-              )}
-            </header>
-
-            <button
-              className="project-preview"
-              type="button"
-              onClick={() => openPreview(project)}
-              aria-label={`View ${project.name} screenshot`}
-              aria-haspopup="dialog"
+        {projects.map((project) => {
+          const isFleetOps = project === fleetOps;
+          return (
+            <article
+              className={`project project-case${isFleetOps ? " project-lead" : ""}`}
+              key={project.id}
+              id={`project-${project.id}`}
             >
-              <img
-                src={project.image}
-                alt={project.alt}
-                width={project.width}
-                height={project.height}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="project-zoom" aria-hidden="true">
-                <FiMaximize2 /> View screenshot
-              </span>
-            </button>
-
-            <div className="project-case-body">
               <div className="project-summary">
-                <h4>{project.headline}</h4>
-                <p>{project.description}</p>
-                <ul
-                  className="project-capabilities"
-                  aria-label={`${project.name} focus areas`}
-                >
-                  {project.capabilities.map((capability) => (
-                    <li key={capability}>{capability}</li>
-                  ))}
-                </ul>
-              </div>
-              <div
-                className={`project-focus${project.inProgress ? " project-roadmap" : ""}`}
-              >
-                <h4>{project.focusLabel}</h4>
-                <p>{project.focus}</p>
+                <h3>{isFleetOps ? <Link to="/projects/fleetops">{project.name}</Link> : project.name}</h3>
+                <p className="project-category">{project.category}</p>
+                <p className="project-description">{project.description}</p>
+                {project.inProgress && <p className="project-status">AI optimisation in progress</p>}
                 <div className="project-actions">
-                  {project.id === "fleetops" && (
-                    <Link className="fleetops-case-link" to="/projects/fleetops">
+                  {isFleetOps && (
+                    <Link className="portfolio-button portfolio-button-primary" to="/projects/fleetops">
                       Read FleetOps case study <FiArrowUpRight aria-hidden="true" />
                     </Link>
                   )}
-                  <a
-                    href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${project.name}`)}`}
-                  >
-                    Discuss project <FiArrowUpRight aria-hidden="true" />
-                  </a>
                   {project.source && (
                     <a
                       href={project.source}
@@ -113,11 +61,33 @@ export default function ProjectShowcase() {
                       Source code <FiArrowUpRight aria-hidden="true" />
                     </a>
                   )}
+                  {!project.source && (
+                    <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${project.name}`)}`}>
+                      Discuss project <FiArrowUpRight aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
-            </div>
-          </article>
-        ))}
+              <button
+                className="project-preview"
+                type="button"
+                onClick={() => openPreview(project)}
+                aria-label={`View ${project.name} screenshot`}
+                aria-haspopup="dialog"
+              >
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  width={project.width}
+                  height={project.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="project-zoom" aria-hidden="true"><FiMaximize2 /></span>
+              </button>
+            </article>
+          );
+        })}
       </div>
 
       <AiProjectPortfolio />

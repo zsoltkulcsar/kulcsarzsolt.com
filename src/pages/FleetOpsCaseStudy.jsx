@@ -28,8 +28,8 @@ export default function FleetOpsCaseStudy() {
             <div><dt>Stack</dt><dd>ASP.NET Core, PostgreSQL, TypeScript</dd></div>
           </dl>
           <div className="case-actions">
-            <a className="case-button case-button-primary" href="#problem">Read the case study <FiArrowDown aria-hidden="true" /></a>
-            <a className="case-button" href={fleetOps.source} target="_blank" rel="noreferrer"><FiGithub aria-hidden="true" /> Source code</a>
+            <a className="portfolio-button portfolio-button-primary" href="#problem">Read the case study <FiArrowDown aria-hidden="true" /></a>
+            <a className="portfolio-button" href={fleetOps.source} target="_blank" rel="noreferrer"><FiGithub aria-hidden="true" /> Source code</a>
             <Link className="case-text-link case-direct-roadmap" to="/projects/fleetops/ai">AI roadmap <FiArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function FleetOpsCaseStudy() {
           <section className="case-section case-next" id="ai-roadmap">
             <h2>FleetOps AI roadmap</h2>
             <p>Six design briefs cover document search, dispatcher assistance, fleet queries, driver voice reports, handover photos, and route optimisation. Each includes a proposed workflow and a plan for testing it.</p>
-            <Link className="case-button case-button-primary" to="/projects/fleetops/ai">Explore the AI roadmap <FiArrowRight aria-hidden="true" /></Link>
+            <Link className="portfolio-button portfolio-button-primary" to="/projects/fleetops/ai">Explore the AI roadmap <FiArrowRight aria-hidden="true" /></Link>
           </section>
         </article>
       </div>

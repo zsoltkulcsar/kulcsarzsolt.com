@@ -1,11 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  FiArrowUpRight,
-  FiGithub,
-  FiLinkedin,
-  FiMenu,
-  FiX,
-} from "react-icons/fi";
+import { useEffect, useRef } from "react";
+import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
+import PortfolioHeader from "../components/PortfolioHeader";
 import ProjectShowcase from "../components/ProjectShowcase";
 import portrait from "../assets/images/about.jpg";
 import heroPortrait from "../assets/images/hero-portrait.jpg";
@@ -13,9 +8,6 @@ import { profile } from "../data/portfolio";
 import usePortfolioScroll from "../hooks/usePortfolioScroll";
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRoot = useRef(null);
-  const menuButton = useRef(null);
   const portfolio = useRef(null);
   const hero = useRef(null);
   const story = useRef(null);
@@ -65,82 +57,13 @@ export default function Home() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const dismissOutside = (event) => {
-      if (!menuRoot.current?.contains(event.target)) setMenuOpen(false);
-    };
-    const dismissOnEscape = (event) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", dismissOutside);
-    document.addEventListener("keydown", dismissOnEscape);
-    return () => {
-      document.removeEventListener("pointerdown", dismissOutside);
-      document.removeEventListener("keydown", dismissOnEscape);
-    };
-  }, [menuOpen]);
-
   return (
     <div className="portfolio" ref={portfolio}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <div className="header-backdrop" aria-hidden="true" />
-      <header className="hero-header">
-        <a className="wordmark" href="#home">
-          Kulcsár Zsolt<span aria-hidden="true">.</span>
-        </a>
-        <div className="header-actions">
-          <a
-            className="header-github"
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View GitHub <FiArrowUpRight aria-hidden="true" />
-          </a>
-          <div className="menu-root" ref={menuRoot}>
-            <button
-              ref={menuButton}
-              className="menu-button"
-              type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              aria-controls="portfolio-navigation"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              {menuOpen ? (
-                <FiX aria-hidden="true" />
-              ) : (
-                <FiMenu aria-hidden="true" />
-              )}
-            </button>
-            <nav
-              id="portfolio-navigation"
-              className="menu-panel"
-              aria-label="Main navigation"
-              hidden={!menuOpen}
-            >
-              <a href="#projects" onClick={() => setMenuOpen(false)}>
-                Work <FiArrowUpRight aria-hidden="true" />
-              </a>
-              <a href="#ai-projects" onClick={() => setMenuOpen(false)}>
-                Independent AI projects <FiArrowUpRight aria-hidden="true" />
-              </a>
-              <a href="#about" onClick={() => setMenuOpen(false)}>
-                About <FiArrowUpRight aria-hidden="true" />
-              </a>
-              <a href="#contact" onClick={() => setMenuOpen(false)}>
-                Contact <FiArrowUpRight aria-hidden="true" />
-              </a>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <PortfolioHeader home />
       <div className="section-rail" aria-label="Page sections">
         <a
           href={`#${chapterIds[chapter]}`}

@@ -52,3 +52,20 @@ test("the four independent AI projects open as separate project pages", async ({
     await expect(index).toBeInViewport();
   }
 });
+
+test("the shared menu links project pages back to portfolio sections", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/projects/fleetops/ai");
+
+  const menu = page.getByRole("button", { name: "Open menu" });
+  await menu.click();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await page.getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Independent AI projects" }).click();
+  await expect(page).toHaveURL(/\/#ai-projects$/);
+  await expect(page.getByRole("heading", { name: "Independent AI projects" })).toBeInViewport();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+});
